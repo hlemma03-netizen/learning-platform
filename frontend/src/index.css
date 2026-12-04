@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-navy: #172B4D;
+  --color-primary: #2563EB;
+  --color-primary-strong: #2258CB;
+  --color-primary-soft: #EFF6FF;
+  --color-teal: #0D9488;
+  --color-teal-soft: #E2F2F1;
+  --color-amber: #F4B544;
+  --color-amber-soft: #FDF3E1;
+  --color-canvas: #F5F8FC;
+  --color-surface: #FFFFFF;
+  --color-ink: #172033;
+  --color-muted: #64748B;
+  --color-muted-strong: #5C6A7D;
+  --color-border: #E2E8F0;
+  --color-border-strong: #7C8CA3;
+  --color-muted-blue: #EFF6FF;
+  --color-on-brand: #FFFFFF;
+  --color-nav-active-text: #1E40AF;
+  --color-nav-active-border: #DBEAFE;
+  --color-nav-hover: #F8FAFC;
+
+  --color-brand-50: #EFF6FF;
+  --color-brand-100: #E8EAED;
+  --color-brand-200: #D5D9DF;
+  --color-brand-300: #B9BFCA;
+  --color-brand-400: #97A0AF;
+  --color-brand-500: #68758B;
+  --color-brand-600: #455571;
+  --color-brand-700: #2E405F;
+  --color-brand-800: #233656;
+  --color-brand-900: #172B4D;
+
+  --color-accent: #0D9488;
+  --color-accent-soft: #E2F2F1;
+  --color-success: #0D9488;
+  --color-success-strong: #0B6E66;
+  --color-success-soft: #E2F2F1;
+  --color-success-border: #AADAD5;
+  --color-warning: #172B4D;
+  --color-warning-soft: #FDF3E1;
+  --color-warning-border: #F4B544;
+  --color-danger: #172B4D;
+  --color-danger-soft: #FDF3E1;
+  --color-danger-border: #F4B544;
+  --color-info: #2563EB;
+  --color-info-soft: #EFF6FF;
+  --color-info-border: #C7D7FE;
+
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-canvas);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-muted-blue);
+    color: var(--color-navy);
+  }
+}
+
+@layer components {
+  .ui-skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-brand;
+  }
+
+  .ui-button-base {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .ui-button-primary {
+    @apply bg-primary text-on-brand hover:bg-primary-strong active:bg-navy;
+  }
+
+  .ui-button-primary:focus-visible {
+    outline-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-muted-blue);
+  }
+
+  .ui-button-secondary {
+    @apply border border-border bg-surface text-ink hover:bg-muted-blue;
+  }
+
+  .ui-button-ghost {
+    @apply bg-transparent text-ink hover:bg-muted-blue;
+  }
+
+  .ui-button-danger {
+    @apply border border-warning-border bg-surface text-danger hover:bg-warning-soft;
+  }
+
+  .ui-input {
+    @apply w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted-strong focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted-strong;
+  }
+
+  .ui-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .ui-hint {
+    @apply mt-1.5 text-xs text-muted-strong;
+  }
+
+  .ui-error-text {
+    @apply text-sm font-medium text-danger;
+  }
+
+  .ui-error-banner {
+    @apply rounded-lg border border-warning-border bg-warning-soft p-3 text-sm text-danger;
+  }
+
+  .ui-success-banner {
+    @apply rounded-lg border border-success-border bg-success-soft p-3 text-sm text-ink;
+  }
+
+  .ui-surface {
+    @apply rounded-xl border border-border bg-surface shadow-sm;
+  }
+
+  .ui-badge {
+    @apply inline-flex items-center rounded-full bg-muted-blue px-2.5 py-1 text-xs font-medium text-navy;
+  }
+
+  .ui-badge-strong {
+    @apply inline-flex items-center rounded-full bg-navy px-2.5 py-1 text-xs font-medium text-on-brand;
+  }
+
+  .ui-link {
+    @apply font-medium text-primary underline decoration-info-border underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-primary;
+  }
+
+  .ui-section-title {
+    @apply text-lg font-semibold tracking-tight text-ink;
+  }
+
+  .ui-table {
+    @apply w-full min-w-[36rem] border-collapse text-left text-sm;
+  }
+
+  .ui-table-th {
+    @apply whitespace-nowrap border-b border-border bg-canvas px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted-strong;
+  }
+
+  .ui-table-td {
+    @apply border-b border-border px-4 py-3 align-middle text-sm text-ink;
+  }
+
+  .ui-table caption {
+    @apply px-4 py-2 text-left text-xs font-medium text-muted-strong;
+  }
+
+  .ui-table-scroll {
+    @apply overflow-x-auto rounded-lg border border-border;
+  }
+
+  .ui-table-scroll:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .ui-badge-success {
+    @apply inline-flex items-center rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-ink ring-1 ring-inset ring-success-border;
+  }
+
+  .ui-badge-warning {
+    @apply inline-flex items-center rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-ink ring-1 ring-inset ring-warning-border;
+  }
+
+  .ui-badge-danger {
+    @apply inline-flex items-center rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-danger ring-1 ring-inset ring-warning-border;
+  }
+
+  .ui-badge-info {
+    @apply inline-flex items-center rounded-full bg-info-soft px-2.5 py-1 text-xs font-medium text-info ring-1 ring-inset ring-info-border;
+  }
+
+  .ui-metric {
+    @apply rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-5;
+  }
+
+  .ui-metric-label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted-strong;
+  }
+
+  .ui-metric-value {
+    @apply mt-2 text-2xl font-semibold tabular-nums tracking-tight text-ink sm:text-3xl;
+  }
+
+  .ui-card-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .ui-filter-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .ui-form-actions {
+    @apply flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center;
+  }
+
+  .ui-subtle-panel {
+    @apply rounded-xl border border-border bg-canvas p-4;
+  }
+
+  .ui-skeleton {
+    @apply animate-pulse bg-border;
+  }
+
+  .ui-brand-mark {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-on-brand shadow-sm;
+  }
+
+  .ui-wordmark {
+    @apply text-lg font-semibold tracking-tight text-navy;
+  }
+
+  .ui-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  .ui-section {
+    @apply space-y-5 sm:space-y-6;
+  }
+
+  .ui-section-heading {
+    @apply mt-2 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl;
+  }
+
+  .ui-section-description {
+    @apply mt-3 max-w-2xl text-sm leading-relaxed text-muted-strong sm:text-base;
+  }
+
+  .ui-hero {
+    @apply overflow-hidden rounded-2xl border border-border bg-muted-blue px-5 py-9 sm:px-9 sm:py-12;
+  }
+
+  .ui-hero-grid {
+    @apply grid gap-8 lg:grid-cols-5 lg:items-center;
+  }
+
+  .ui-hero-title {
+    @apply mt-4 max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight text-navy sm:text-4xl lg:text-5xl;
+  }
+
+  .ui-hero-copy {
+    @apply mt-5 max-w-2xl text-base leading-relaxed text-ink;
+  }
+
+  .ui-hero-actions {
+    @apply mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center;
+  }
+
+  .ui-hero-panel {
+    @apply rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-6;
+  }
+
+  .ui-skill-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-sm font-medium text-navy;
+  }
+
+  .ui-skill-chip-icon {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted-blue text-primary;
+  }
+
+  .ui-skill-grid {
+    @apply flex flex-wrap gap-2 sm:gap-3;
+  }
+
+  .ui-level-track {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .ui-badge-soft {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-ink ring-1 ring-inset ring-success-border;
+  }
+
+  .ui-learning-path {
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4;
+  }
+
+  .ui-learning-step {
+    @apply flex h-full flex-col items-start gap-3 rounded-xl border border-border bg-canvas p-4 sm:p-5;
+  }
+
+  .ui-step-marker {
+    @apply flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-sm font-semibold text-on-brand;
+  }
+
+  .ui-step-icon {
+    @apply flex h-9 w-9 items-center justify-center rounded-lg bg-surface text-primary ring-1 ring-border;
+  }
+
+  .ui-progress-track {
+    @apply h-2 w-full overflow-hidden rounded-full bg-border;
+  }
+
+  .ui-progress-fill {
+    @apply h-full rounded-full bg-teal;
+  }
+
+  .ui-nav-link {
+    @apply relative flex flex-col gap-0.5 rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  .ui-nav-link-active {
+    @apply border-nav-active-border bg-primary-soft text-nav-active-text;
+  }
+
+  .ui-nav-link-active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-sm bg-primary;
+  }
+
+  .ui-nav-link-inactive {
+    @apply bg-transparent text-ink hover:bg-nav-hover;
+  }
+
+  .ui-nav-caption {
+    @apply text-xs leading-snug;
+  }
+}
